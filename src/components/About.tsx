@@ -1,4 +1,6 @@
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, Linkedin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { LINKEDIN_URL } from "@/lib/constants";
 
 const About = () => (
   <section id="about" className="py-16 bg-section-alt">
@@ -14,12 +16,23 @@ const About = () => (
         <p className="text-muted-foreground mb-6 leading-relaxed">
           With qualifications including MBBS and a Diploma in Tuberculosis & Chest Diseases, Dr. Gupta is committed to providing thorough, empathetic care with clear communication and evidence-based treatment.
         </p>
-        <a
-          href="#locations"
-          className="inline-block rounded-lg border border-primary px-6 py-2.5 text-sm font-semibold text-primary hover:bg-secondary transition-colors"
-        >
-          Learn More About Dr. Gupta
-        </a>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <Link
+            to="/about"
+            className="inline-block rounded-lg border border-primary px-6 py-2.5 text-sm font-semibold text-primary hover:bg-secondary transition-colors"
+          >
+            Learn More About Dr. Gupta
+          </Link>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+          >
+            <Linkedin size={16} />
+            View LinkedIn Profile
+          </a>
+        </div>
       </div>
     </div>
   </section>
