@@ -1,4 +1,6 @@
-import { GOOGLE_MAPS_GURGAON, GOOGLE_MAPS_BADSHAHPUR } from "@/lib/constants";
+import { Link } from "react-router-dom";
+import { GOOGLE_MAPS_GURGAON, GOOGLE_MAPS_BADSHAHPUR, LINKEDIN_URL } from "@/lib/constants";
+import { Linkedin } from "lucide-react";
 
 const Footer = () => (
   <footer className="bg-foreground text-primary-foreground py-12">
@@ -29,10 +31,13 @@ const Footer = () => (
         <div>
           <h4 className="font-semibold mb-2">Quick Links</h4>
           <div className="flex flex-col gap-1.5">
-            <a href="#about" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">About Us</a>
-            <a href="#reviews" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">Patient Reviews</a>
-            <a href="#cta" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">Book Appointment</a>
-            <a href="#locations" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">Contact Us</a>
+            <Link to="/about" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">About Us</Link>
+            <a href="/#reviews" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">Patient Reviews</a>
+            <a href="/#cta" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">Book Appointment</a>
+            <Link to="/contact" className="text-primary-foreground/70 hover:text-primary-foreground transition-colors">Contact Us</Link>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+              <Linkedin size={14} /> LinkedIn
+            </a>
           </div>
         </div>
       </div>
